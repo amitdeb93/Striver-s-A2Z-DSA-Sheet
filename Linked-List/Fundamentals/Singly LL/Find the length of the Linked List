@@ -1,0 +1,12 @@
+class Solution {
+    public int getLength(ListNode head) {
+        // Your code goes here
+        int size = 0;
+        ListNode curr = head;
+        while(curr != null){
+            curr = curr.next;
+            size++;
+        }
+        return size;
+    }
+}
