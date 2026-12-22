@@ -1,0 +1,30 @@
+/*
+// Definition for a Node.
+class ListNode {
+    public int data;
+    public ListNode prev;
+    public ListNode next;
+    public ListNode();
+    public ListNode(int data);
+    public ListNode(int data, ListNode prev, ListNode next);
+};
+*/
+
+class Solution {
+    public ListNode arrayToDoublyLinkedList(List<Integer> arr) {
+        // Your code goes here
+        if(arr == null || arr.size() == 0){
+            return null;
+        }
+        ListNode head = new ListNode(arr.get(0));
+        ListNode prevNode = head;
+        int i=1;
+        while(i < arr.size()){
+            ListNode temp = new ListNode(arr.get(i), prevNode, null);
+            prevNode.next = temp;
+            prevNode = temp;
+            i++;
+        }
+        return head;
+    }
+}
