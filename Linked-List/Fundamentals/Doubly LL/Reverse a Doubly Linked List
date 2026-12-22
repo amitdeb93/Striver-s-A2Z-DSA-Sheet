@@ -1,0 +1,27 @@
+/*
+class ListNode {
+    int data;
+    ListNode prev, next;
+    ListNode(int val) {
+        this.data = val;
+        this.prev = null;
+        this.next = null;
+    }
+}
+*/
+
+class Solution {
+    public ListNode reverseDLL(ListNode head) {
+        // Your code goes here
+        ListNode currNode = head;
+        ListNode prevNode = null;
+        while(currNode != null){
+            ListNode nextNode = currNode.next;
+            currNode.next = prevNode;
+            currNode.prev = nextNode;
+            prevNode = currNode;
+            currNode = nextNode;
+        }
+        return prevNode;
+    }
+}
