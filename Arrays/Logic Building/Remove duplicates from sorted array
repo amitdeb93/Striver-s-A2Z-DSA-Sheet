@@ -1,0 +1,22 @@
+class Solution {
+    public int removeDuplicates(int[] nums) {
+        // TreeSet to store unique elements in sorted order
+        Set<Integer> set = new TreeSet<>();
+
+        for(int i=0; i<nums.length; i++){
+            set.add(nums[i]);
+        }
+
+        int k = set.size();
+        int j= 0;
+
+        // Copy unique elements from set to array
+        for(int val : set){
+            nums[j] = val;
+            j++;
+        }
+
+        return k;
+
+    }
+}
